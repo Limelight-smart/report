@@ -71,6 +71,17 @@ table.fee{width:100%;border-collapse:collapse;font-size:12.5px;text-align:center
 .tk .tr{padding:14px 18px;border-left:2px dotted var(--gold2);text-align:center;min-width:110px}.tk .tr i{font-style:normal;font-size:20px;font-weight:800;color:#7a5410;display:block}
 .tk.me{background:#fbefd0;box-shadow:0 0 0 2px var(--gold2)}
 .ld{color:#fff;text-align:center;padding:90px 16px;font-size:15px}
+.lpc{border:1.5px solid var(--gold2);background:linear-gradient(#fdf6e3,#faecc8);position:relative}
+.lpc .nm{text-align:center;font-size:clamp(21px,5.6vw,25px);font-weight:800;color:var(--nv)}
+.lpc .nm2{text-align:center;font-size:14px;color:#7a5a12;font-weight:700;margin-top:2px}
+.lpc .one{text-align:center;font-size:14px;line-height:1.6;margin:10px 0 12px;color:#2a3550}
+.lpc .ap{position:absolute;top:12px;right:12px;background:var(--s1);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px}
+.f4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f4 div{background:#fff;border:1px solid #ecd9a6;border-radius:10px;padding:10px 8px;text-align:center;font-size:12.5px;line-height:1.45;color:#4a5566}
+.f4 b{display:block;font-size:14px;color:var(--nv);margin-bottom:2px}
+.inf{margin-top:12px;background:#fff;border-radius:10px;border:1px solid #ecd9a6}
+.inf p{display:flex;justify-content:flex-start;gap:10px;padding:9px 12px;font-size:13.5px;border-bottom:1px solid #eef0f4;line-height:1.5}.inf p:last-child{border:0}
+.inf p span{color:#7a5a12;font-weight:700;flex:none;width:56px}.inf p em{font-style:normal;color:var(--nv);font-weight:600;text-align:left}
 </style>
 </head>
 <body>
@@ -91,6 +102,8 @@ function cards(d){var h="";
   (d.free||[]).forEach(function(t){h+='<div class="cls"><div class="cr6"><span class="tg w">윈터</span><h3>'+esc(t)+'</h3></div></div>'});
   var r=d.reg;if(r&&(r.book||r.when))h+='<div class="cls rg"><div class="cr6"><span class="tg r">정규</span><h3>'+(r.book?'['+esc(r.book)+']':'정규 수업')+'</h3><div class="mt">'+(r.when?esc(r.when):"")+(r.start?(r.when?' · ':'')+'시작 '+esc(r.start):"")+(r.sub?'<br>부교재 · '+esc(r.sub):"")+'</div></div></div>';
   return h?'<div class="card"><h2>수업 안내</h2>'+h+'</div>':""}
+function lpCard(d){var f=[["① 학생별 학습 분석","지난 학기 학습 상태를 살펴요"],["② 맞춤형 학습 설계","학생에게 맞는 계획을 세워요"],["③ 유형 집중 강화","부족한 유형을 집중 보완해요"],["④ 학습 완성도 점검","배운 내용을 끝까지 확인해요"]],i=[["대상","스마트관 재원생"],["개강","1/4(월)"],["시간","월화수목금 14:00~17:00"],["기간","6주 (윈터스쿨 기간)"]];
+  return'<div class="card lpc">'+(d.lpApplied?'<span class="ap">신청</span>':"")+'<div class="nm">러닝플러스</div><div class="nm2">맞춤형 유형 강화 특강</div><div class="one">지난 학기 학습을 돌아보고,<br>부족한 부분은 더욱 탄탄하게!</div><div class="f4">'+f.map(function(x){return'<div><b>'+x[0]+'</b>'+x[1]+'</div>'}).join("")+'</div><div class="inf">'+i.map(function(x){return'<p><span>'+x[0]+'</span><em>'+x[1]+'</em></p>'}).join("")+'</div></div>'}
 function gift(d){var g=d.gift;if(!g)return"";return'<div class="card tkc"><h2>완주 장학금<small>올리브영 상품권</small></h2>'+(g.items||[]).map(function(x,i){var me=(i===0&&g.n===1)||(i===1&&g.n>=2);return'<div class="tk'+(me?' me':'')+'"><div class="tl"><span>올리브영 상품권</span><b>'+esc(x[0])+'</b></div><div class="tr"><i>'+esc(x[1])+'</i></div></div>'}).join("")+'</div>'}
 function ymd(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?Date.UTC(+m[1],+m[2]-1,+m[3]):0}
 function calendar(d){var c=d.cal;if(!c||!c.r||!c.r.length)return"";var rg=c.r.map(function(x){return[ymd(x[0]),ymd(x[1])]}),dy=c.d||"",s0=ymd(c.s),first=0;
@@ -106,7 +119,7 @@ function calendar(d){var c=d.cal;if(!c||!c.r||!c.r.length)return"";var rg=c.r.ma
 function applyBtn(d){return d.apply&&/^https:\/\//.test(d.apply)?'<div class="card"><h2>수강 신청</h2><a class="btn" href="'+esc(d.apply)+'" target="_blank" rel="noopener">수강 신청하기</a></div>':""}
 function draw(r){var d=r.d||r;if(!d||!d.grid||d.v!==3)return gone();document.title=d.name+" 학생 윈터스쿨 수강 안내";
   $("app").innerHTML='<div class="hero"><div class="acad">라임라잇수학 스마트관</div><h1>NEXT LEVEL<br>WINTER PROJECT</h1><div class="who">'+esc(d.name)+' 학생 겨울방학 수강 안내</div><div class="sub">'+esc(d.school)+'</div><span class="tag">'+esc(d.title)+'</span></div>'
-  +gridT(d)+cards(d)+calendar(d)+gift(d)+applyBtn(d)
+  +gridT(d)+cards(d)+lpCard(d)+calendar(d)+gift(d)+applyBtn(d)
   +'<div class="card"><h2>유의 사항</h2><ul class="note">'+(d.notes||[]).map(function(n){return'<li>'+esc(n)+'</li>'}).join("")+'</ul></div>'
   +'<div class="foot"><b>라임라잇수학학원</b><div>☎ '+esc(d.phone)+'</div><small>상담 및 문의</small></div>'}
 if(PV){window.addEventListener("message",function(e){var m=e.data;if(m&&m.wnBody)draw({d:m.wnBody})});try{parent.postMessage({wnReady:1},"*")}catch(e){}}
