@@ -100,8 +100,8 @@ function gridT(d){var rows=d.grid.map(function(r){return'<tr><th class="tm">'+es
 function cards(d){var h="";
   (d.cls||[]).forEach(function(c){h+='<div class="cls"><div class="cr6"><span class="tg w">윈터</span><h3>'+esc(c.title)+'</h3><div class="mt">'+(c.days?esc(c.days.split("").join("·"))+' '+esc(c.time)+' · ':"")+c.weeks+'주'+(c.start?' · 개강 '+esc(c.start):"")+(c.book?'<br>교재 · '+esc(c.book):"")+'</div></div>'+(c.goal?'<div class="goal"><b>목표</b><p>'+esc(c.goal)+'</p></div>':"")+'</div>'});
   (d.free||[]).forEach(function(t){h+='<div class="cls"><div class="cr6"><span class="tg w">윈터</span><h3>'+esc(t)+'</h3></div></div>'});
-  var r=d.reg;if(r&&(r.book||r.when))h+='<div class="cls rg"><div class="cr6"><span class="tg r">정규</span><h3>'+(r.book?'['+esc(r.book)+']':'정규 수업')+'</h3><div class="mt">'+(r.when?esc(r.when):"")+(r.start?(r.when?' · ':'')+'시작 '+esc(r.start):"")+(r.sub?'<br>부교재 · '+esc(r.sub):"")+'</div></div></div>';
-  return h?'<div class="card"><h2>수업 안내</h2>'+h+'</div>':""}
+  // 12/12 킴쌤: 수업 안내에서 정규 카드는 뺌(윈터만)
+  return h?'<div class="card"><h2>윈터 수업 안내</h2>'+h+'</div>':""}
 function lpCard(d){var f=[["① 학생별 학습 분석","지난 학기 학습 상태를 살펴요"],["② 맞춤형 학습 설계","학생에게 맞는 계획을 세워요"],["③ 유형 집중 강화","부족한 유형을 집중 보완해요"],["④ 학습 완성도 점검","배운 내용을 끝까지 확인해요"]],i=[["대상","스마트관 재원생"],["개강","1/4(월)"],["시간","월화수목금 14:00~17:00"],["기간","6주 (윈터스쿨 기간)"]];
   return'<div class="card lpc">'+(d.lpApplied?'<span class="ap">신청</span>':"")+'<div class="nm">러닝플러스</div><div class="nm2">맞춤형 유형 강화 특강</div><div class="one">지난 학기 학습을 돌아보고,<br>부족한 부분은 더욱 탄탄하게!</div><div class="f4">'+f.map(function(x){return'<div><b>'+x[0]+'</b>'+x[1]+'</div>'}).join("")+'</div><div class="inf">'+i.map(function(x){return'<p><span>'+x[0]+'</span><em>'+x[1]+'</em></p>'}).join("")+'</div></div>'}
 function gift(d){var g=d.gift;if(!g)return"";return'<div class="card tkc"><h2>완주 장학금<small>올리브영 상품권</small></h2>'+(g.items||[]).map(function(x,i){var me=(i===0&&g.n===1)||(i===1&&g.n>=2);return'<div class="tk'+(me?' me':'')+'"><div class="tl"><span>올리브영 상품권</span><b>'+esc(x[0])+'</b></div><div class="tr"><i>'+esc(x[1])+'</i></div></div>'}).join("")+'</div>'}
