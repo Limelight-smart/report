@@ -123,7 +123,7 @@ function draw(r){var d=r.d||r;if(!d||!d.grid||d.v!==3)return gone();document.tit
   $("app").innerHTML='<div class="hero"><div class="acad">라임라잇수학 스마트관</div><h1>NEXT LEVEL<br>WINTER PROJECT</h1><div class="who">'+esc(d.name)+' 학생 겨울방학 수강 안내</div><span class="tag">'+esc(d.title)+'</span></div>'
   +gridT(d)+cards(d)+lpCard(d)+calendar(d)+gift(d)+applyBtn(d)
   +'<div class="card"><h2>유의 사항</h2><ul class="note">'+(d.notes||[]).map(function(n){return'<li>'+esc(n)+'</li>'}).join("")+'</ul></div>'
-  +'<div class="foot"><b>라임라잇수학학원</b><div>☎ '+esc(d.phone)+'</div><small>상담 및 문의</small></div>'}
+  +'<div class="foot"><b>라임라잇수학학원</b><div>☎ '+esc(d.phone)+'</div></div>'}
 if(PV){window.addEventListener("message",function(e){var m=e.data;if(m&&m.wnBody)draw({d:m.wnBody})});try{parent.postMessage({wnReady:1},"*")}catch(e){}}
 else if(!K)gone();
 else{var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},9000);
