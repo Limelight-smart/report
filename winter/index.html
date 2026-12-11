@@ -115,7 +115,7 @@ function calendar(d){var c=d.cal;if(!c||!c.r||!c.r.length)return"";var rg=c.r.ma
     for(var i=0;i<w0;i++)cells+="<td></td>";
     for(var dd=1;dd<=dim;dd++){var tt=Date.UTC(y,mo,dd),w=(w0+dd-1)%7;if(w===0&&dd>1)cells+="</tr><tr>";cells+='<td class="'+(tt===first?"st":on(tt)?"on":"")+(w>4?" we":"")+'">'+dd+'</td>'}
     return'<div><h4>'+y+'년 '+(mo+1)+'월</h4><table><tr>'+"월화수목금토일".split("").map(function(x,i){return'<th class="'+(i>4?"we":"")+'">'+x+'</th>'}).join("")+'</tr><tr>'+cells+'</tr></table></div>'}).join("");
-  var p=d.per||{};return'<div class="card"><h2>수강 기간<small>수업이 있는 날이 파란색으로 표시됩니다</small></h2><div class="cal">'+html+'</div><div class="pl">'+(p.a?esc(p.a)+' ('+p.an+'주)':"")+(p.b?' + '+esc(p.b)+' ('+p.bn+'주)':"")+'<br>사이 기간은 쉬는 기간입니다</div></div>'}
+  var p=d.per||{};return'<div class="card"><h2>수강 기간<small>수업이 있는 날이 파란색으로 표시됩니다</small></h2><div class="cal">'+html+'</div></div>'}
 function applyBtn(d){return d.apply&&/^https:\/\//.test(d.apply)?'<div class="card"><h2>수강 신청</h2><a class="btn" href="'+esc(d.apply)+'" target="_blank" rel="noopener">수강 신청하기</a></div>':""}
 function draw(r){var d=r.d||r;if(!d||!d.grid||d.v!==3)return gone();document.title=d.name+" 학생 윈터스쿨 수강 안내";
   $("app").innerHTML='<div class="hero"><div class="acad">라임라잇수학 스마트관</div><h1>NEXT LEVEL<br>WINTER PROJECT</h1><div class="who">'+esc(d.name)+' 학생 겨울방학 수강 안내</div><div class="sub">'+esc(d.school)+'</div><span class="tag">'+esc(d.title)+'</span></div>'
