@@ -55,7 +55,7 @@ table.fee{width:100%;border-collapse:collapse;font-size:12.5px;text-align:center
 .note{font-size:12.5px;color:#4a5566;line-height:1.7;padding-left:16px}.note li{margin:4px 0}
 .msg{background:#fffbea;border-left:4px solid var(--gold2)}.msg p{font-size:14px;line-height:1.7;margin-top:6px;white-space:pre-wrap}
 .pc{display:block;font-size:10px;color:#c93a3a;font-weight:700}.dn{font-size:11px;opacity:.7;text-align:center;margin-top:6px}.cmpl{text-align:center;font-size:12px;opacity:.8;margin:8px 0 2px}
-.foot{margin-top:22px;background:#0a1438;padding:26px 16px 30px;text-align:center}.foot i{display:block;width:56px;height:2px;background:var(--gold2);margin:0 auto 16px}.foot b{display:block;color:#fff;font-size:17px;font-weight:700;letter-spacing:.04em}.foot div{margin-top:8px;color:var(--gold);font-size:30px;font-weight:800;letter-spacing:.02em}
+.foot{margin-top:22px;background:#0a1438;padding:26px 16px 30px;text-align:center}.foot i{display:block;width:56px;height:2px;background:var(--gold2);margin:0 auto 16px}.foot .flogo{display:block;width:150px;max-width:50%;height:auto;margin:0 auto}.foot div{margin-top:8px;color:var(--gold);font-size:30px;font-weight:800;letter-spacing:.02em}
 .sec{color:var(--gold);text-align:center;font-family:"Noto Serif KR",serif;font-size:clamp(20px,6vw,28px);font-weight:700;margin:30px 16px 4px;letter-spacing:.02em}.sec small{display:block;font-family:inherit;font-size:13px;color:#c9d0ee;font-weight:400;margin-top:4px;letter-spacing:0}
 .chg{border:2px solid var(--gold2);background:#fff9e6}.chg h2{color:#7a3d00}.chg ul{list-style:none;padding:0}.chg li{padding:8px 10px;border-radius:8px;background:#fff;margin-top:6px;font-size:14px;font-weight:600;color:var(--nv)}
 .tt td.reg b{display:block;font-size:12px;margin-bottom:0}.tt td.reg u{display:block;text-decoration:none;font-size:10px;font-weight:500;opacity:.8}
@@ -123,7 +123,7 @@ function draw(r){var d=r.d||r;if(!d||!d.grid||d.v!==3)return gone();document.tit
   $("app").innerHTML='<div class="hero"><div class="acad">라임라잇수학 스마트관</div><h1>NEXT LEVEL<br>WINTER PROJECT</h1><div class="who">'+esc(d.name)+' 학생 겨울방학 수강 안내</div><span class="tag">'+esc(d.title)+'</span></div>'
   +gridT(d)+cards(d)+lpCard(d)+calendar(d)+gift(d)+applyBtn(d)
   +'<div class="card"><h2>유의 사항</h2><ul class="note">'+(d.notes||[]).map(function(n){return'<li>'+esc(n)+'</li>'}).join("")+'</ul></div>'
-  +'<div class="foot"><i></i><b>라임라잇수학학원</b><div>☎ '+esc(d.phone)+'</div></div>'}
+  +'<div class="foot"><i></i><img class="flogo" src="logo-w.png" alt="라임라잇수학학원"><div>☎ '+esc(d.phone)+'</div></div>'}
 if(PV){window.addEventListener("message",function(e){var m=e.data;if(m&&m.wnBody)draw({d:m.wnBody})});try{parent.postMessage({wnReady:1},"*")}catch(e){}}
 else if(!K)gone();
 else{var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},9000);
