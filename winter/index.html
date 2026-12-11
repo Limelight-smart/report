@@ -40,10 +40,10 @@ table.tt{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fix
 .chip{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:10px;background:#eef0f6;color:var(--nv);margin-right:4px;font-weight:600}.chip.g{background:#fbefd0;color:#7a5a12}
 .rsn{margin-top:8px;font-size:13px;line-height:1.65;color:#2a3550;background:#f4f6fc;border-radius:8px;padding:8px 10px}.rsn b{display:block;font-size:11.5px;color:#4a5570;margin-bottom:2px}.rsn.w{background:#fff7e0}
 .cal{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:560px){.cal{grid-template-columns:1fr 1fr}}
+
 .cal h4{text-align:center;font-size:15px;color:var(--nv);margin-bottom:6px}
 .cal table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;text-align:center;font-size:12.5px}
-.cal th{font-size:11px;color:#6b7686;font-weight:600;padding:2px 0}.cal th.we,.cal td.we{color:#c25;}
+.cal th{font-size:11px;color:#6b7686;font-weight:600;padding:2px 0}.cal th.we,.cal td.we{color:#c25;}.cal tr.wkon td{background:#eef2fb}.cal tr.wkon td.on{background:var(--s1)}.cal tr.wkon td.st{background:#1b2f7a}.cal th.wk,.cal td.wk{width:64px;font-size:11px;font-weight:700;color:var(--nv);white-space:nowrap;text-align:right;padding-right:6px}
 .cal td{height:32px;border-radius:6px;color:#9aa3b2;position:relative}.cal td.on{background:var(--s1);color:#fff;font-weight:700}.cal td.st{background:#1b2f7a;color:#fff;font-weight:800;outline:2px solid #e9cd9a;outline-offset:-2px}
 .pl{font-size:12.5px;color:#4a5566;text-align:center;margin-top:10px;line-height:1.7}
 table.fee{width:100%;border-collapse:collapse;font-size:12.5px;text-align:center}.fee th{background:var(--nv);color:#fff;padding:7px 2px;font-weight:600}.fee th.h6{background:#8a6a1f}
@@ -111,10 +111,12 @@ function calendar(d){var c=d.cal;if(!c||!c.r||!c.r.length)return"";var rg=c.r.ma
   var on=function(t){var w=(new Date(t).getUTCDay()+6)%7;if(w>4||dy.indexOf(DAYS.charAt(w))<0)return false;if(s0&&t<s0)return false;return rg.some(function(r){return t>=r[0]&&t<=r[1]})};
   for(var t=rg[0][0];t<=rg[rg.length-1][1];t+=864e5)if(on(t)){first=t;break}
   var ms=Object.keys(cm).map(Number).sort(function(a,b){return a-b});
-  var html=ms.map(function(m){var D=new Date(m),y=D.getUTCFullYear(),mo=D.getUTCMonth(),dim=new Date(Date.UTC(y,mo+1,0)).getUTCDate(),w0=(D.getUTCDay()+6)%7,cells="";
-    for(var i=0;i<w0;i++)cells+="<td></td>";
-    for(var dd=1;dd<=dim;dd++){var tt=Date.UTC(y,mo,dd),w=(w0+dd-1)%7;if(w===0&&dd>1)cells+="</tr><tr>";cells+='<td class="'+(tt===first?"st":on(tt)?"on":"")+(w===6?" we":"")+'">'+dd+'</td>'}
-    return'<div><h4>'+y+'년 '+(mo+1)+'월</h4><table><tr>'+"월화수목금토일".split("").map(function(x,i){return'<th class="'+(i===6?"we":"")+'">'+x+'</th>'}).join("")+'</tr><tr>'+cells+'</tr></table></div>'}).join("");
+  var wkN=0;var html=ms.map(function(m){var D=new Date(m),y=D.getUTCFullYear(),mo=D.getUTCMonth(),dim=new Date(Date.UTC(y,mo+1,0)).getUTCDate(),w0=(D.getUTCDay()+6)%7,rows=[],cur="",has=false;
+    var end=function(){rows.push('<tr'+(has?' class="wkon"':'')+'><td class="wk">'+(has?'윈터 '+(++wkN)+'주차':'')+'</td>'+cur+'</tr>');cur="";has=false};
+    for(var i=0;i<w0;i++)cur+="<td></td>";
+    for(var dd=1;dd<=dim;dd++){var tt=Date.UTC(y,mo,dd),w=(w0+dd-1)%7;if(w===0&&dd>1)end();var k=tt===first?"st":on(tt)?"on":"";if(k)has=true;cur+='<td class="'+k+(w===6?" we":"")+'">'+dd+'</td>'}
+    end();
+    return'<div><h4>'+y+'년 '+(mo+1)+'월</h4><table><tr><th class="wk"></th>'+"월화수목금토일".split("").map(function(x,i){return'<th class="'+(i===6?"we":"")+'">'+x+'</th>'}).join("")+'</tr>'+rows.join("")+'</table></div>'}).join("");
   var p=d.per||{};return'<div class="card"><h2>수강 기간<small>수업이 있는 날이 파란색으로 표시됩니다</small></h2><div class="cal">'+html+'</div></div>'}
 function applyBtn(d){return d.apply&&/^https:\/\//.test(d.apply)?'<div class="card"><h2>수강 신청</h2><a class="btn" href="'+esc(d.apply)+'" target="_blank" rel="noopener">수강 신청하기</a></div>':""}
 function draw(r){var d=r.d||r;if(!d||!d.grid||d.v!==3)return gone();document.title=d.name+" 학생 윈터스쿨 수강 안내";
