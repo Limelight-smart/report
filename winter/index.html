@@ -27,7 +27,7 @@ body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-seri
 .card>h2{font-size:clamp(19px,5vw,22px);text-align:center;color:var(--nv);margin-bottom:12px}
 .card>h2 small{display:block;font-size:12px;color:#6b7686;font-weight:400;margin-top:3px}
 table.tt{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
-.tt th{background:var(--nv);color:#fff;font-size:13px;padding:7px 0;border-radius:6px;font-weight:600}.tt th.sun{color:#ff8a8a}
+.tt th{background:var(--nv);color:#fff;font-size:13px;padding:7px 0;border-radius:6px;font-weight:600}
 .tt th.tm{background:#f7f8fa;color:#4a5566;font-size:11px;line-height:1.25;padding:4px 2px;border:1px solid #e3e6ec;width:54px}
 .tt td{height:60px;border-radius:8px;text-align:center;font-size:11.5px;line-height:1.25;padding:3px 2px;vertical-align:middle;font-weight:600;background:var(--emp);color:#b0b6c2}
 .tt td b{display:block;font-size:14px;margin-bottom:1px}.tt td i{display:block;font-style:normal;font-size:10px;font-weight:500;opacity:.85;margin-top:1px}
@@ -94,9 +94,9 @@ var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){r
 var man=function(v){return v==null?"":(Math.round(v/1000)/10)+"만"};
 var DAYS="월화수목금",WON=function(n){return n==null?"":String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")+"원"};
 function gone(){$("app").innerHTML='<div class="ld">링크가 만료되었거나 올바르지 않아요.<br>학원으로 문의해 주세요.</div>'}
-function gridT(d){var rows=d.grid.map(function(r){return'<tr><th class="tm">'+esc(r.t)+'</th><td class="we0">·</td>'+r.c.map(function(c){if(!c)return'<td>·</td>';var th=c.th?'<i>'+esc(c.th)+'</i>':"";if(c.k==="reg")return'<td class="reg"><b>정규수업</b></td>';return'<td class="'+c.k+'">'+(c.n?"<b>"+(c.n===1?"①":"②")+"</b>":"")+esc(c.t)+(c.b?'<i>'+esc(c.b)+'</i>':"")+th+'</td>'}).join("")+'<td class="we0">·</td></tr>'}).join("");
+function gridT(d){var rows=d.grid.map(function(r){return'<tr><th class="tm">'+esc(r.t)+'</th>'+r.c.map(function(c){if(!c)return'<td>·</td>';var th=c.th?'<i>'+esc(c.th)+'</i>':"";if(c.k==="reg")return'<td class="reg"><b>정규수업</b></td>';return'<td class="'+c.k+'">'+(c.n?"<b>"+(c.n===1?"①":"②")+"</b>":"")+esc(c.t)+(c.b?'<i>'+esc(c.b)+'</i>':"")+th+'</td>'}).join("")+'<td class="we0">·</td></tr>'}).join("");
   var has=function(k){return d.grid.some(function(r){return r.c.some(function(c){return c&&c.k===k})})};
-  return'<div class="card"><h2>윈터스쿨 시간표<small>'+esc(d.name)+' 학생 · 정규 수업과 윈터 특강을 한 표에 모았어요</small></h2><table class="tt"><tr><th style="background:none;width:54px"></th>'+"일월화수목금토".split("").map(function(x,i){return'<th'+(i===0?' class="sun"':'')+'>'+x+'</th>'}).join("")+'</tr>'+rows+'</table><div class="leg"><span><i style="background:#2f4a9e"></i>윈터 특강</span>'+(has("reg")?'<span><i style="background:#fde4e4;border:1px solid #e58a8a"></i>정규 수업</span>':"")+(d.lpOn?'<span><i style="background:var(--lp);border:1px dashed var(--gold2)"></i>러닝 플러스</span>':"")+'</div></div>'}
+  return'<div class="card"><h2>윈터스쿨 시간표<small>'+esc(d.name)+' 학생 · 정규 수업과 윈터 특강을 한 표에 모았어요</small></h2><table class="tt"><tr><th style="background:none;width:54px"></th>'+"월화수목금토".split("").map(function(x){return'<th>'+x+'</th>'}).join("")+'</tr>'+rows+'</table><div class="leg"><span><i style="background:#2f4a9e"></i>윈터 특강</span>'+(has("reg")?'<span><i style="background:#fde4e4;border:1px solid #e58a8a"></i>정규 수업</span>':"")+(d.lpOn?'<span><i style="background:var(--lp);border:1px dashed var(--gold2)"></i>러닝 플러스</span>':"")+'</div></div>'}
 function cards(d){var h="";
   (d.cls||[]).forEach(function(c){h+='<div class="cls"><div class="cr6"><span class="tg w">윈터</span><h3>'+esc(c.title)+'</h3><div class="mt">'+(c.days?esc(c.days.split("").join("·"))+' '+esc(c.time)+' · ':"")+c.weeks+'주'+(c.start?' · 개강 '+esc(c.start):"")+(c.book?'<br>교재 · '+esc(c.book):"")+'</div></div>'+(c.goal?'<div class="goal"><b>목표</b><p>'+esc(c.goal)+'</p></div>':"")+'</div>'});
   (d.free||[]).forEach(function(t){h+='<div class="cls"><div class="cr6"><span class="tg w">윈터</span><h3>'+esc(t)+'</h3></div></div>'});
